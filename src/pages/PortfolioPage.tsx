@@ -50,13 +50,17 @@ export function PortfolioPage() {
             <nav aria-label="Portfolio sections" className="space-y-1">
               <p className="text-xs font-mono text-[#64748B] mb-3">Contents</p>
               {SECTIONS.map((section) => (
-                <a
+                <button
                   key={section.id}
-                  href={`#${section.id}`}
-                  className="block py-2 text-sm text-[#94A3B8] hover:text-[#F8FAFC] transition-colors"
+                  type="button"
+                  onClick={() => {
+                    const el = document.getElementById(section.id);
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="block w-full text-left py-2 text-sm text-[#94A3B8] hover:text-[#F8FAFC] transition-colors cursor-pointer"
                 >
                   {section.label}
-                </a>
+                </button>
               ))}
             </nav>
 
@@ -83,7 +87,7 @@ export function PortfolioPage() {
             <h2 className="font-display text-2xl font-semibold text-[#F8FAFC] mb-6">
               01. About Me
             </h2>
-            <div className="bg-[#11151E] border border-[#1F2737] rounded-xl p-7 sm:p-8 space-y-4">
+            <div className="bg-[#11151E]/88 backdrop-blur-sm border border-[#1F2737] rounded-xl p-7 sm:p-8 space-y-4">
               {PROFILE.about.map((paragraph, index) => (
                 <p
                   key={index}
@@ -104,7 +108,7 @@ export function PortfolioPage() {
               {PROFILE.skills.map((group) => (
                 <div
                   key={group.category}
-                  className="bg-[#11151E] border border-[#1F2737] rounded-xl p-6"
+                  className="bg-[#11151E]/88 backdrop-blur-sm border border-[#1F2737] rounded-xl p-6"
                 >
                   <h3 className="font-display text-base font-semibold text-[#F8FAFC] mb-3">
                     {group.category}
@@ -131,7 +135,7 @@ export function PortfolioPage() {
             <h2 className="font-display text-2xl font-semibold text-[#F8FAFC] mb-6">
               03. Employment History
             </h2>
-            <div className="divide-y divide-[#1F2737] bg-[#11151E] border border-[#1F2737] rounded-xl">
+            <div className="divide-y divide-[#1F2737] bg-[#11151E]/88 backdrop-blur-sm border border-[#1F2737] rounded-xl">
               {PROFILE.employment.map((job) => (
                 <article key={`${job.company}-${job.period}`} className="p-6 sm:p-7">
                   <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-2">
@@ -172,7 +176,7 @@ export function PortfolioPage() {
               {PROFILE.trainings.map((training) => (
                 <article
                   key={training.title}
-                  className="bg-[#11151E] border border-[#1F2737] rounded-xl p-6 sm:p-7"
+                  className="bg-[#11151E]/88 backdrop-blur-sm border border-[#1F2737] rounded-xl p-6 sm:p-7"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-2">
                     <h3 className="font-display text-lg font-semibold text-[#F8FAFC]">
@@ -231,7 +235,7 @@ export function PortfolioPage() {
               {PROFILE.projects.map((project) => (
                 <article
                   key={project.name}
-                  className="bg-[#11151E] border border-[#1F2737] rounded-xl p-6 sm:p-7"
+                  className="bg-[#11151E]/88 backdrop-blur-sm border border-[#1F2737] rounded-xl p-6 sm:p-7"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-2">
                     <h3 className="font-display text-xl font-semibold text-[#F8FAFC]">
@@ -276,7 +280,7 @@ export function PortfolioPage() {
             <h2 className="font-display text-2xl font-semibold text-[#F8FAFC] mb-6">
               06. Contact
             </h2>
-            <div className="bg-[#11151E] border border-[#1F2737] rounded-xl p-7 sm:p-8">
+            <div className="bg-[#11151E]/88 backdrop-blur-sm border border-[#1F2737] rounded-xl p-7 sm:p-8">
               <p className="text-sm text-[#CBD5E1] leading-relaxed mb-6">
                 {PROFILE.contact.availability}
               </p>

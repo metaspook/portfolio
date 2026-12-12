@@ -2,24 +2,28 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { ArrowUp, Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/profile';
+import { MatrixBackground } from './MatrixBackground';
 
 export function Layout() {
-  const { pathname, hash } = useLocation();
+  const { pathname, search } = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
     setMobileMenuOpen(false);
-    if (hash) {
-      const targetId = hash.replace('#', '');
-      const el = document.getElementById(targetId);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
+    const params = new URLSearchParams(search);
+    const section = params.get('section');
+    if (section) {
+      window.setTimeout(() => {
+        const el = document.getElementById(section);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 60);
+      return;
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [pathname, hash]);
+  }, [pathname, search]);
 
   useEffect(() => {
     const onScroll = () => setShowScrollTop(window.scrollY > 360);
@@ -35,7 +39,9 @@ export function Layout() {
     }`;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#090B10] text-[#F1F5F9]">
+    <div className="relative min-h-screen flex flex-col text-[#F1F5F9]">
+      <MatrixBackground />
+
       {/* Strict 3-Zone Top Bar Contract */}
       <header className="sticky top-0 z-40 bg-[#090B10]/92 backdrop-blur-md border-b border-[#1F2737]">
         <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
@@ -62,7 +68,7 @@ export function Layout() {
               REC Tools
             </NavLink>
             <Link
-              to="/portfolio#contact"
+              to="/portfolio?section=contact"
               className="text-sm font-medium text-[#94A3B8] hover:text-[#F8FAFC] transition-colors whitespace-nowrap shrink-0 pb-0.5 border-b border-transparent hover:border-[#334155]"
             >
               Contact
@@ -122,7 +128,7 @@ export function Layout() {
               REC Tools
             </NavLink>
             <Link
-              to="/portfolio#contact"
+              to="/portfolio?section=contact"
               className="py-2 text-sm font-medium text-[#CBD5E1]"
             >
               Contact
@@ -131,12 +137,12 @@ export function Layout() {
         )}
       </header>
 
-      <main className="flex-1">
+      <main className="relative z-10 flex-1">
         <Outlet />
       </main>
 
       {/* Quiet Architectural Footer */}
-      <footer className="border-t border-[#1F2737] bg-[#0B0E15] mt-20">
+      <footer className="relative z-10 border-t border-[#1F2737] bg-[#0B0E15]/90 backdrop-blur-sm mt-20">
         <div className="max-w-[1200px] mx-auto px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
             <p className="font-display text-sm font-semibold text-[#F1F5F9]">

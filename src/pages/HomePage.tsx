@@ -162,7 +162,7 @@ export function HomePage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
           {/* Destination 1: Portfolio Page */}
-          <div className="bg-[#11151E] border border-[#1F2737] rounded-xl p-8 flex flex-col justify-between">
+          <div className="bg-[#11151E]/88 backdrop-blur-sm border border-[#1F2737] rounded-xl p-8 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between text-xs font-mono text-[#94A3B8] mb-5">
                 <span>01 · Career &amp; Credentials</span>
@@ -208,15 +208,15 @@ export function HomePage() {
 
             <div className="mt-8 pt-6 border-t border-[#1F2737] flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-4 text-xs text-[#94A3B8]">
-                <Link to="/portfolio#skills" className="hover:text-[#60A5FA] transition-colors">
+                <Link to="/portfolio?section=skills" className="hover:text-[#60A5FA] transition-colors">
                   Skills
                 </Link>
                 <span aria-hidden="true">·</span>
-                <Link to="/portfolio#projects" className="hover:text-[#60A5FA] transition-colors">
+                <Link to="/portfolio?section=projects" className="hover:text-[#60A5FA] transition-colors">
                   Projects
                 </Link>
                 <span aria-hidden="true">·</span>
-                <Link to="/portfolio#contact" className="hover:text-[#60A5FA] transition-colors">
+                <Link to="/portfolio?section=contact" className="hover:text-[#60A5FA] transition-colors">
                   Contact
                 </Link>
               </div>
@@ -232,7 +232,7 @@ export function HomePage() {
           </div>
 
           {/* Destination 2: REC Robotics Tools Page */}
-          <div className="bg-[#11151E] border border-[#1F2737] rounded-xl p-8 flex flex-col justify-between">
+          <div className="bg-[#11151E]/88 backdrop-blur-sm border border-[#1F2737] rounded-xl p-8 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between text-xs font-mono text-[#94A3B8] mb-5">
                 <span>02 · DIP Foundation REC Workbench</span>
@@ -304,7 +304,7 @@ export function HomePage() {
             return (
               <article
                 key={item.number}
-                className="bg-[#11151E] border border-[#1F2737] rounded-xl overflow-hidden flex flex-col"
+                className="bg-[#11151E]/88 backdrop-blur-sm border border-[#1F2737] rounded-xl overflow-hidden flex flex-col"
               >
                 <div className="aspect-[4/3] w-full overflow-hidden border-b border-[#1F2737] bg-[#0D1119]">
                   <ResilientImage
@@ -345,7 +345,7 @@ export function HomePage() {
 
       {/* Section 4: Direct Collaboration Callout */}
       <section className="py-12 border-t border-[#1F2737]">
-        <div className="bg-[#11151E] border border-[#1F2737] rounded-xl p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div className="bg-[#11151E]/88 backdrop-blur-sm border border-[#1F2737] rounded-xl p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="max-w-2xl">
             <p className="text-xs font-mono text-[#94A3B8] mb-2">
               Intellimalism · Performance · Security
@@ -361,7 +361,7 @@ export function HomePage() {
 
           <div className="flex flex-wrap items-center gap-4 shrink-0">
             <Link
-              to="/portfolio#contact"
+              to="/portfolio?section=contact"
               className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#F8FAFC] bg-[#2563EB] hover:bg-[#3B82F6] rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
               <span>Contact Details</span>

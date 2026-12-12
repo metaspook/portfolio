@@ -379,7 +379,7 @@ export function ToolsPage() {
         {/* Main Active Instrument Stage */}
         <section
           aria-label="Active Robotics Engineering Instrument"
-          className="lg:col-span-9 bg-[#11151E] border border-[#1F2737] rounded-xl p-6 sm:p-8"
+          className="lg:col-span-9 bg-[#11151E]/90 backdrop-blur-sm border border-[#1F2737] rounded-xl p-6 sm:p-8"
         >
           {renderActiveTool()}
         </section>
