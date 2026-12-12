@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al-Mehedi Hasan Ansary - Portfolio</title>
+
+    <!-- Material 3 Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Material 3 Dark Theme Tokens */
+        :root {
+            --md-sys-color-background: #111318;
+            --md-sys-color-on-background: #E2E2E9;
+            --md-sys-color-surface-container: #1D2024;
+            --md-sys-color-surface-container-high: #282A2F;
+            --md-sys-color-primary: #A8C7FA;
+            --md-sys-color-on-primary: #062E6F;
+            --md-sys-color-primary-container: #25477B;
+            --md-sys-color-on-primary-container: #D6E3FF;
+            --md-sys-color-secondary-container: #3E4759;
+            --md-sys-color-on-secondary-container: #D7E2FA;
+            --md-sys-color-outline: #8E9099;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Roboto', system-ui, sans-serif;
+            background-color: var(--md-sys-color-background);
+            color: var(--md-sys-color-on-background);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Matrix Background Canvas */
+        #matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.15;
+        }
+
+        /* Sticky Header Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(17, 19, 24, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--md-sys-color-surface-container-high);
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            padding: 16px 0;
+            max-width: 840px;
+            margin: 0 auto;
+            background-image: url("data:image/svg+xml,%3Csvg width='400' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='350' cy='-20' r='80' fill='%23A8C7FA' fill-opacity='0.05'/%3E%3Ccircle cx='280' cy='50' r='40' fill='%23A8C7FA' fill-opacity='0.03'/%3E%3C/svg%3E");
+            background-position: top right;
+            background-repeat: no-repeat;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 24px;
+            padding: 0 16px;
+        }
+
+        nav a {
+            color: var(--md-sys-color-on-background);
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        nav a:hover, nav a:focus-visible {
+            color: var(--md-sys-color-primary);
+            text-decoration: none;
+        }
+
+        /* Accessibility: Focus States */
+        a {
+            color: var(--md-sys-color-primary);
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        a:focus-visible {
+            outline: 3px solid var(--md-sys-color-primary);
+            outline-offset: 4px;
+            text-decoration: none;
+        }
+
+        /* Layout */
+        main {
+            max-width: 840px;
+            margin: 0 auto;
+            padding: 24px 16px;
+            position: relative;
+        }
+
+        section {
+            padding: 24px 0;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 400;
+            color: var(--md-sys-color-primary);
+            margin: 0 0 16px 0;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            font-size: 2.25rem;
+            font-weight: 400;
+            color: var(--md-sys-color-primary);
+            margin: 0 0 16px 0;
+        }
+
+        h3 {
+            font-size: 1.375rem;
+            font-weight: 500;
+            margin: 0 0 12px 0;
+            color: var(--md-sys-color-on-background);
+        }
+
+        p { margin: 0 0 16px 0; }
+
+        .subtitle {
+            font-size: 1.375rem;
+            color: var(--md-sys-color-outline);
+            font-weight: 400;
+        }
+
+        .meta-text {
+            color: var(--md-sys-color-outline);
+            font-size: 0.95rem;
+            margin-bottom: 12px !important;
+        }
+
+        /* Typewriter Animation CSS */
+        #typewriter-text { min-height: 48px; }
+        
+        #typewriter-text::after {
+            content: '|';
+            color: var(--md-sys-color-primary);
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            from, to { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Material 3 Components */
+        .card {
+            background-color: rgba(29, 32, 36, 0.9);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 16px;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(168, 199, 250, 0.03);
+        }
+
+        .card:hover {
+            background-color: rgba(40, 42, 47, 0.95);
+            border-color: rgba(168, 199, 250, 0.1); 
+        }
+
+        .card p { margin-bottom: 8px; }
+        .card p:last-child { margin-bottom: 0; }
+        .card strong { font-weight: 500; color: var(--md-sys-color-primary); }
+        .card ul { margin-top: 0; padding-left: 20px; color: var(--md-sys-color-on-background); }
+        .card li { margin-bottom: 4px; }
+
+        .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+        .chip {
+            background-color: var(--md-sys-color-secondary-container);
+            color: var(--md-sys-color-on-secondary-container);
+            padding: 6px 16px;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--md-sys-color-primary);
+            color: var(--md-sys-color-on-primary);
+            padding: 10px 24px;
+            border-radius: 100px;
+            font-weight: 500;
+            margin-top: 8px;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover { opacity: 0.9; text-decoration: none; }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+        }
+
+        .contact-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Material 3 Floating Action Button (FAB) */
+        .fab {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background-color: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: transform 0.2s, opacity 0.2s, visibility 0.2s, background-color 0.2s;
+            z-index: 1001;
+            
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.8);
+        }
+
+        .fab.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        .fab:hover {
+            background-color: var(--md-sys-color-primary);
+            color: var(--md-sys-color-on-primary);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+        }
+
+        /* Footer with SVG Background */
+        .site-footer {
+            margin-top: 24px;
+            padding: 48px 16px;
+            text-align: center;
+            color: var(--md-sys-color-outline);
+            background-color: rgba(29, 32, 36, 0.9);
+            backdrop-filter: blur(8px);
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            max-width: 840px;
+            margin-left: auto;
+            margin-right: auto;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23A8C7FA' fill-opacity='0.03' d='M0,192L48,181.3C96,171,192,149,288,154.7C384,160,480,192,576,197.3C672,203,768,181,864,165.3C960,149,1056,139,1152,144C1248,149,1344,171,1392,181.3L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+            background-position: bottom;
+            background-repeat: no-repeat;
+            background-size: cover;
+            position: relative;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.75rem; }
+            .card { padding: 20px; }
+            #typewriter-text { min-height: 72px; }
+            nav { gap: 12px; font-size: 0.875rem; }
+            header { border-radius: 0 0 16px 16px; }
+            .site-footer { border-radius: 16px 16px 0 0; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Matrix Background Canvas -->
+    <canvas id="matrix-bg"></canvas>
+
+    <!-- Sticky Navigation Header -->
+    <header>
+        <nav aria-label="Main Navigation">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#employment">Employment</a>
+            <a href="#education">Education</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Introduction Section -->
+        <section id="introduction">
+            <h1>Al-Mehedi Hasan Ansary</h1>
+            <p class="subtitle">Sr. Software Engineer (Flutter) & Cybersecurity Researcher</p>
+            <p id="typewriter-text"></p>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2>About Me</h2>
+            <div class="card">
+                <p>I am an enthusiast with 4 years of Flutter Application development experience spanning both the tech
+                    industry and teaching fields. I am dedicated to continuous research and development, constantly
+                    focusing on Performance, User Experience, Stability, Resource Consumption, Security, Testability,
+                    Developer Experience, Scalability, and Intellimalism.</p>
+                <p>Throughout my career, I have mentored junior developers, led technical teams, and delivered optimized
+                    code. Alongside software engineering, my background extends to web application security, penetration
+                    testing, hardware/networking, and custom OS configuration.</p>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="card">
+                    <h3>Core Development</h3>
+                    <div class="chip-group">
+                        <span class="chip">Flutter/Dart</span>
+                        <span class="chip">HTML/CSS/JS</span>
+                        <span class="chip">Linux/Bash</span>
+                        <span class="chip">Git/GitHub</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Architecture & Patterns</h3>
+                    <div class="chip-group">
+                        <span class="chip">Monorepo</span>
+                        <span class="chip">Local/Offline-first</span>
+                        <span class="chip">BLoC + Repository</span>
+                        <span class="chip">MVVM & MVC</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>State Management & DB</h3>
+                    <div class="chip-group">
+                        <span class="chip">Bloc / Riverpod</span>
+                        <span class="chip">GetX / Provider</span>
+                        <span class="chip">Hive / SQLite</span>
+                        <span class="chip">PostgreSQL</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Backend & Integration</h3>
+                    <div class="chip-group">
+                        <span class="chip">Firebase</span>
+                        <span class="chip">AppWrite</span>
+                        <span class="chip">Socket.IO</span>
+                        <span class="chip">PowerSync</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Employment Section -->
+        <section id="employment">
+            <h2>Employment</h2>
+            
+            <div class="card">
+                <h3>Sr. Flutter Developer (Team Lead)</h3>
+                <p class="meta-text"><strong>Star Soft Ltd.</strong> • Dhaka, Bangladesh • 2024–Present</p>
+                <ul>
+                    <li>App Development: Pai2Pai</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Flutter Apps Developer</h3>
+                <p class="meta-text"><strong>HoneyBee IoT Ltd.</strong> • Dhaka, Bangladesh • 2022–2023</p>
+                <ul>
+                    <li>App Development: Beezness, Nectar</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Apps Developer and InfoSec Officer</h3>
+                <p class="meta-text"><strong>SellHub IT</strong> • Dhaka, Bangladesh • 2018–2021</p>
+                <ul>
+                    <li>Web to Mobile App</li>
+                    <li>Web Application Security</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Other IT Industries</h3>
+                <p class="meta-text">Malaysia and Bangladesh • 2013–2017</p>
+                <p>Various roles across the IT sector establishing foundational technical expertise.</p>
+            </div>
+        </section>
+
+        <!-- Training & Education Section -->
+        <section id="education">
+            <h2>Trainings</h2>
+        
+            <div class="card">
+                <h3>Robotics Engineer Certification</h3>
+                <p class="meta-text"><strong>DIP Foundation</strong> • REC Batch-5 • 2026–Present</p>
+                <ul>
+                    <li><a href="https://dip-foundation.org" target="_blank" rel="noopener noreferrer">dip-foundation.org</a>
+                    </li>
+                </ul>
+            </div>
+        
+            <div class="card">
+                <h3>Flutter App Development</h3>
+                <p class="meta-text"><strong>ICT Division, Government of Bangladesh</strong> • 2021–2022</p>
+            </div>
+        
+            <div class="card">
+                <h3>Certified Ethical Hacker (CEH v10)</h3>
+                <p class="meta-text"><strong>BITM and LEADS Training & Consulting Ltd.</strong> • 2018</p>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <h2>Notable Projects</h2>
+            <div class="card">
+                <h3>Pai2Pai: Business Manager App</h3>
+                <p><strong>Role:</strong> Sr. Flutter Developer (Team Lead) at Star Soft Ltd.</p>
+                <p><strong>Tools:</strong> Flutter, Dart, Local-first Architecture.</p>
+                <p><strong>Outcome:</strong> Architected and developed a comprehensive business management application
+                    emphasizing offline-first reliability and local data integrity.</p>
+                <a href="#" class="btn" target="_blank" rel="noopener noreferrer">View Proof Link (Placeholder)</a>
+            </div>
+
+            <div class="card">
+                <h3>Beezness: Expense Manager App</h3>
+                <p><strong>Role:</strong> Flutter Apps Developer at HoneyBee IoT Ltd.</p>
+                <p><strong>Tools:</strong> Flutter, Dart, State Management.</p>
+                <p><strong>Outcome:</strong> Delivered a robust expense management application with integrated employee
+                    attendance tracking features.</p>
+                <a href="#" class="btn" target="_blank" rel="noopener noreferrer">View Proof Link (Placeholder)</a>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>Contact</h2>
+            <div class="card">
+                <p>I am currently open to internship opportunities. Please reach out directly:</p>
+                <ul class="contact-list">
+                    <li><strong>Email:</strong> <a href="mailto:metaspook@gmail.com">metaspook@gmail.com</a></li>
+                    <li><strong>Phone:</strong> <a href="tel:+8801303528844">+880-1303528844</a></li>
+                    <li><strong>Location:</strong> Dhaka-1229, Bangladesh</li>
+                    <li><strong>Portfolio:</strong> <a href="https://metaspook.dev" target="_blank"
+                            rel="noopener noreferrer">metaspook.dev</a></li>
+                    <li><strong>GitHub:</strong> <a href="https://github.com/metaspook" target="_blank"
+                            rel="noopener noreferrer">github.com/metaspook</a></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>&copy; 2026 Al-Mehedi Hasan Ansary. Designed with Intellimalism.</p>
+    </footer>
+
+    <!-- Floating Action Button -->
+    <button id="fab-top" class="fab" aria-label="Scroll to top">
+        <svg xmlns="http://www.w3.org/2000/svg" height="28" viewBox="0 -960 960 960" width="28" fill="currentColor">
+            <path d="M440-160v-487L216-423l-56-57 320-320 320 320-56 57-224-224v487h-80Z" />
+        </svg>
+    </button>
+
+    <!-- Scripts -->
+    <script>
+                // Matrix Background Logic
+        const canvas = document.getElementById('matrix-bg');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()_+-=~[]{}|;:<>/?'.split('');
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+
+        for (let x = 0; x < columns; x++) {
+            drops[x] = 1;
+        }
+
+                function drawMatrix() {
+            ctx.fillStyle = 'rgba(17, 19, 24, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = '#A8C7FA'; 
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = characters[Math.floor(Math.random() * characters.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 33);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Looping Typewriter Logic
+        const typeText = "Building high-performance, scalable applications with a focus on Intellimalism, security, and exceptional user experiences.";
+                const typeSpeed = 35;
+                const delayBetweenLoops = 4000; 
+        let charIndex = 0;
+        const targetElement = document.getElementById("typewriter-text");
+
+        function typeWriter() {
+            if (charIndex < typeText.length) {
+                targetElement.innerHTML += typeText.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, typeSpeed);
+            } else {
+                setTimeout(() => {
+                    targetElement.innerHTML = "";
+                    charIndex = 0;
+                    typeWriter();
+                }, delayBetweenLoops);
+            }
+        }
+
+        // Floating Action Button Logic
+        const fab = document.getElementById('fab-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                fab.classList.add('visible');
+            } else {
+                fab.classList.remove('visible');
+            }
+        });
+
+        fab.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        window.addEventListener('load', () => {
+            setTimeout(typeWriter, 300);
+        });
+    </script>
+</body>
+
+</html>
