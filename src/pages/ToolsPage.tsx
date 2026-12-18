@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   BatteryCharging,
+  Box,
   Cpu,
   Download,
   Fan,
@@ -16,6 +17,7 @@ import { DroneRpmTool, LipoFlightTool } from '../components/tools/DroneTools';
 import { PwmServoTool, SensorTimingTool } from '../components/tools/ArduinoTools';
 import { ArmKinematicsTool, WheelDriveTool } from '../components/tools/RoboticsMechanicsTools';
 import { CircuitSuiteTool, ResistorColorTool } from '../components/tools/ElectronicsTools';
+import { McuLab3DTool } from '../features/mcu_lab/presentation/McuLab3DTool';
 import type { SavedLabEntry } from '../components/tools/ToolPrimitives';
 
 type ModuleCategory = 'all' | 'uav' | 'arduino' | 'kinematics' | 'electronics';
@@ -45,6 +47,14 @@ const TOOLS_CATALOG: ToolDefinition[] = [
     category: 'uav',
     moduleLabel: 'UAV Power',
     icon: BatteryCharging,
+  },
+  {
+    id: 'mcu-lab-3d',
+    name: 'Arduino & ESP32 3D Lab',
+    shortDesc: '3D simulator with breadboard, sensors & examples',
+    category: 'arduino',
+    moduleLabel: '3D Simulator',
+    icon: Box,
   },
   {
     id: 'pwm-servo',
@@ -97,7 +107,7 @@ const TOOLS_CATALOG: ToolDefinition[] = [
 ];
 
 const CATEGORIES: { id: ModuleCategory; label: string }[] = [
-  { id: 'all', label: 'All Instruments (8)' },
+  { id: 'all', label: 'All Instruments (9)' },
   { id: 'uav', label: 'UAV & Drone' },
   { id: 'arduino', label: 'Arduino & Sensors' },
   { id: 'kinematics', label: 'Kinematics & Drive' },
@@ -205,6 +215,8 @@ export function ToolsPage() {
         return <DroneRpmTool onSaveResult={handleSaveResult} />;
       case 'lipo-flight':
         return <LipoFlightTool onSaveResult={handleSaveResult} />;
+      case 'mcu-lab-3d':
+        return <McuLab3DTool onSaveResult={handleSaveResult} />;
       case 'pwm-servo':
         return <PwmServoTool onSaveResult={handleSaveResult} />;
       case 'sensor-timing':

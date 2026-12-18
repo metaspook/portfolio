@@ -27,10 +27,10 @@ const FEATURED_TOOLS = [
     formula: 'IK (θ₁, θ₂) & Torque',
   },
   {
-    id: 'pwm-servo',
-    name: 'PWM Duty Cycle & Servo Pulse',
-    module: 'Arduino Control',
-    formula: '50 Hz / 500–2500 µs',
+    id: 'mcu-lab-3d',
+    name: 'Arduino & ESP32 3D Circuit Lab',
+    module: '3D Simulator',
+    formula: 'LED · HC-SR04 · Servo · OLED',
   },
 ];
 
@@ -243,9 +243,9 @@ export function HomePage() {
                 REC Robotics Web Tools
               </h3>
               <p className="text-sm text-[#CBD5E1] leading-relaxed mb-6">
-                Eight precision interactive calculators with live SVG diagrams built for hands-on
-                DIP Foundation REC labs: UAV propulsion, LiPo endurance, Arduino PWM/ultrasonic
-                timing, soccer robot wheels, 2-DOF arm kinematics, and resistor/circuit math.
+                Nine interactive engineering instruments including a Three.js Arduino &amp; ESP32
+                3D circuit simulator plus calibrated calculators for UAV propulsion, LiPo
+                endurance, PWM/ultrasonic timing, soccer robot wheels, and 2-DOF kinematics.
               </p>
 
               <div className="border-t border-[#1F2737] pt-4 divide-y divide-[#1F2737]">
@@ -275,7 +275,7 @@ export function HomePage() {
 
             <div className="mt-6 pt-6 border-t border-[#1F2737] flex items-center justify-between gap-4">
               <span className="text-xs font-mono text-[#94A3B8] tabular-nums">
-                8 Instruments · Local Preset Saving
+                9 Instruments · 3D Lab · Local Log
               </span>
               <Link
                 to="/tools"
