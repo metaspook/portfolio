@@ -95,6 +95,23 @@ export function DroneRpmTool({ onSaveResult }: ToolSaveProp) {
         />
       </div>
 
+      <div className="bg-[#0D1119] border border-[#1F2737] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center gap-4">
+        <svg viewBox="0 0 88 88" className="w-16 h-16 shrink-0" role="img" aria-label="Animated spinning drone propeller">
+          <circle cx="44" cy="44" r="38" fill="none" stroke="#1F2737" strokeWidth="1.5" strokeDasharray="4 4" />
+          <g
+            className="animate-spin-rotor"
+            style={{ ['--rotor-period' as string]: `${Math.max(0.12, 6000 / Math.max(loadedRpm, 800)).toFixed(2)}s` }}
+          >
+            <ellipse cx="44" cy="18" rx="6" ry="20" fill="#3B82F6" fillOpacity="0.85" />
+            <ellipse cx="44" cy="70" rx="6" ry="20" fill="#3B82F6" fillOpacity="0.85" />
+            <circle cx="44" cy="44" r="7" fill="#1E293B" stroke="#F8FAFC" strokeWidth="1.5" />
+          </g>
+        </svg>
+        <p className="text-xs text-[#CBD5E1] leading-relaxed">
+          <strong className="text-[#F8FAFC]">In plain English:</strong> KV is how fast a motor wants to spin for every 1 volt of battery. A higher-cell battery makes the propeller spin faster, pushing more air down to lift the drone.
+        </p>
+      </div>
+
       <PresetBar
         presets={[
           {

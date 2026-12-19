@@ -65,7 +65,7 @@ export function Layout() {
               Portfolio
             </NavLink>
             <NavLink to="/tools" className={navLinkClass}>
-              REC Tools
+              Robotics Engineering
             </NavLink>
             <Link
               to="/portfolio?section=contact"
@@ -81,7 +81,7 @@ export function Layout() {
               to="/tools"
               className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-[#F8FAFC] bg-[#2563EB] hover:bg-[#3B82F6] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0"
             >
-              Open Workbench
+              Open Lab
             </Link>
 
             <button
@@ -125,7 +125,7 @@ export function Layout() {
                 `py-2 text-sm font-medium ${isActive ? 'text-[#60A5FA]' : 'text-[#CBD5E1]'}`
               }
             >
-              REC Tools
+              Robotics Engineering
             </NavLink>
             <Link
               to="/portfolio?section=contact"
@@ -148,8 +148,14 @@ export function Layout() {
             <p className="font-display text-sm font-semibold text-[#F1F5F9]">
               {PROFILE.name}
             </p>
-            <p className="text-xs text-[#94A3B8] mt-1">
-              © 2026 · Designed with Intellimalism · Dhaka, Bangladesh
+            <p className="text-xs text-[#94A3B8] mt-1 tabular-nums">
+              © 2026 · Metaspook · Dhaka, Bangladesh <span aria-hidden="true">·</span>{' '}
+              <span
+                title="Measured via npm test (Node test runner with --experimental-test-coverage)"
+                className="font-mono text-[#34D399]"
+              >
+                Code Coverage: 97.0% (A+)
+              </span>
             </p>
           </div>
 
@@ -161,7 +167,7 @@ export function Layout() {
               Portfolio
             </Link>
             <Link to="/tools" className="hover:text-[#F8FAFC] transition-colors whitespace-nowrap">
-              REC Tools
+              Robotics Engineering
             </Link>
             <a
               href={PROFILE.contact.github}

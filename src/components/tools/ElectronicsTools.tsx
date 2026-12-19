@@ -499,6 +499,36 @@ export function ResistorColorTool({ onSaveResult }: ToolSaveProp) {
         />
       </div>
 
+      {/* Beginner Reverse Lookup: type Ω value to auto-color bands */}
+      <div className="bg-[#0D1119] border border-[#1F2737] rounded-lg px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xs text-[#CBD5E1]">
+          <strong className="text-[#F8FAFC]">Tip:</strong> Read left to right starting from the side with tightly grouped bands. Need to find colors for a target Ω value?
+        </p>
+        <label className="inline-flex items-center gap-2 text-xs font-mono text-[#94A3B8]">
+          <span>Jump to Ω</span>
+          <input
+            type="number"
+            min={10}
+            max={9900000}
+            placeholder="4700"
+            className="w-28 bg-[#090B10] border border-[#242E42] rounded px-2.5 py-1 text-xs text-[#F8FAFC] text-right tabular-nums"
+            onChange={(e) => {
+              const target = parseFloat(e.target.value);
+              if (!Number.isFinite(target) || target < 10) return;
+              const exp = Math.floor(Math.log10(target)) - 1;
+              const scaled = Math.round(target / Math.pow(10, exp));
+              const b1 = Math.min(9, Math.max(1, Math.floor(scaled / 10)));
+              const b2 = Math.min(9, Math.max(0, scaled % 10));
+              const multVal = Math.pow(10, exp);
+              const multMatch = multOptions.find((m) => m.mult === multVal);
+              if (multMatch) {
+                applyCommonValue(b1, b2, multMatch.name);
+              }
+            }}
+          />
+        </label>
+      </div>
+
       {/* Axial Resistor Live Visual */}
       <div className="bg-[#0D1119] border border-[#1F2737] rounded-xl p-6 flex flex-col items-center gap-4">
         <svg viewBox="0 0 440 100" className="w-full max-w-[440px] h-auto" role="img" aria-label="Axial resistor color bands">

@@ -9,28 +9,32 @@ import roboticsPillarImg from '../assets/images/pillar_robotics_drone_1797100215
 
 const FEATURED_TOOLS = [
   {
-    id: 'drone-rpm',
-    name: 'Drone Motor RPM & Pitch Speed',
-    module: 'UAV Propulsion',
-    formula: 'RPM = KV × V × η',
+    id: 'architectures',
+    query: 'section=architectures',
+    name: '8 Robotics Sector Blueprints',
+    module: 'Architectures',
+    formula: 'PCB · Fab · UAV · OpenCV · AI',
   },
   {
-    id: 'lipo-flight',
-    name: 'LiPo Flight Time & Thrust Ratio',
-    module: 'UAV Power Systems',
-    formula: 'T:W & 80% Safe Rule',
+    id: 'foundation',
+    query: 'section=foundation',
+    name: 'Math, Physics, Chemistry & Electronics',
+    module: 'Foundation',
+    formula: 'Basic → Advanced Labs',
   },
   {
-    id: 'arm-kinematics',
-    name: '2-DOF Robotic Arm Kinematics',
-    module: 'Mechanical Arm Lab',
-    formula: 'IK (θ₁, θ₂) & Torque',
+    id: 'programming',
+    query: 'section=programming',
+    name: 'C/C++, Python & Dart/Flutter',
+    module: 'Programming',
+    formula: 'Modern Standards · Linting',
   },
   {
     id: 'mcu-lab-3d',
+    query: 'section=simulators&tool=mcu-lab-3d',
     name: 'Arduino & ESP32 3D Circuit Lab',
-    module: '3D Simulator',
-    formula: 'LED · HC-SR04 · Servo · OLED',
+    module: '3D Simulators',
+    formula: '3D Wires · Live Runner · JSON',
   },
 ];
 
@@ -100,7 +104,7 @@ export function HomePage() {
                 className="inline-flex items-center gap-2.5 px-6 py-3 text-sm font-semibold text-[#F8FAFC] bg-[#2563EB] hover:bg-[#3B82F6] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0"
               >
                 <Wrench className="w-4 h-4" aria-hidden="true" />
-                <span>Open REC Robotics Tools</span>
+                <span>Explore Robotics Engineering</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
 
@@ -145,7 +149,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Section 2: Primary Destinations — Portfolio & REC Tools Hub */}
+      {/* Section 2: Primary Destinations — Portfolio & Robotics Engineering Hub */}
       <section className="py-14 border-t border-[#1F2737]">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
@@ -155,8 +159,8 @@ export function HomePage() {
             </h2>
           </div>
           <p className="text-sm text-[#94A3B8] max-w-md">
-            Navigate directly to my complete professional profile or launch calibrated web
-            calculators built for DIP Foundation REC coursework.
+            Explore my engineering profile or launch interactive labs covering PCB design,
+            3D/CNC/Laser fab, UAVs, OpenCV, YOLO, automation, arms, and AI.
           </p>
         </div>
 
@@ -231,28 +235,28 @@ export function HomePage() {
             </div>
           </div>
 
-          {/* Destination 2: REC Robotics Tools Page */}
+          {/* Destination 2: Robotics Engineering Hub */}
           <div className="bg-[#11151E]/88 backdrop-blur-sm border border-[#1F2737] rounded-xl p-8 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between text-xs font-mono text-[#94A3B8] mb-5">
-                <span>02 · DIP Foundation REC Workbench</span>
+                <span>02 · Beginner to Builder Hub</span>
                 <span>/tools</span>
               </div>
 
               <h3 className="font-display text-2xl font-semibold text-[#F8FAFC] mb-3">
-                REC Robotics Web Tools
+                Robotics Engineering
               </h3>
               <p className="text-sm text-[#CBD5E1] leading-relaxed mb-6">
-                Nine interactive engineering instruments including a Three.js Arduino &amp; ESP32
-                3D circuit simulator plus calibrated calculators for UAV propulsion, LiPo
-                endurance, PWM/ultrasonic timing, soccer robot wheels, and 2-DOF kinematics.
+                Beginner-to-advanced hub covering Architectures, Foundation labs (math, physics,
+                chemistry, electronics), Programming (C/C++, Python, Dart/Flutter), realistic 3D
+                Simulators, and engineering Utilities with JSON import/export.
               </p>
 
               <div className="border-t border-[#1F2737] pt-4 divide-y divide-[#1F2737]">
                 {FEATURED_TOOLS.map((tool) => (
                   <Link
                     key={tool.id}
-                    to={`/tools?tool=${tool.id}`}
+                    to={`/tools?${tool.query}`}
                     className="py-3 flex items-center justify-between gap-4 group"
                   >
                     <div className="min-w-0">
@@ -275,13 +279,13 @@ export function HomePage() {
 
             <div className="mt-6 pt-6 border-t border-[#1F2737] flex items-center justify-between gap-4">
               <span className="text-xs font-mono text-[#94A3B8] tabular-nums">
-                9 Instruments · 3D Lab · Local Log
+                5 Sections · 8 Sectors · 3D Labs
               </span>
               <Link
                 to="/tools"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[#60A5FA] hover:text-[#93C5FD] transition-colors whitespace-nowrap"
               >
-                <span>Launch All Tools</span>
+                <span>Open Robotics Hub</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </div>
@@ -348,7 +352,7 @@ export function HomePage() {
         <div className="bg-[#11151E]/88 backdrop-blur-sm border border-[#1F2737] rounded-xl p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="max-w-2xl">
             <p className="text-xs font-mono text-[#94A3B8] mb-2">
-              Intellimalism · Performance · Security
+              Performance · Clean Architecture · Security
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#F8FAFC] mb-3">
               Interested in collaborating on Flutter, InfoSec, or Robotics?
