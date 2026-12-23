@@ -18,9 +18,9 @@ const FEATURED_TOOLS = [
   {
     id: 'foundation',
     query: 'section=foundation',
-    name: 'Math, Physics, Chemistry & Electronics',
-    module: 'Foundation',
-    formula: 'Basic → Advanced Labs',
+    name: 'Engineering Foundation Courses',
+    module: 'Engineering Foundation',
+    formula: 'Read · Write · Study',
   },
   {
     id: 'programming',
@@ -247,9 +247,9 @@ export function HomePage() {
                 Robotics Engineering
               </h3>
               <p className="text-sm text-[#CBD5E1] leading-relaxed mb-6">
-                Beginner-to-advanced hub covering Architectures, Foundation labs (math, physics,
-                chemistry, electronics), Programming (C/C++, Python, Dart/Flutter), realistic 3D
-                Simulators, and engineering Utilities with JSON import/export.
+                Beginner-to-advanced hub covering Architectures, Engineering Foundation courses
+                (read, write &amp; study interactively), Programming (C/C++, Python, Dart/Flutter),
+                realistic 3D Simulators, and engineering Utilities with JSON import/export.
               </p>
 
               <div className="border-t border-[#1F2737] pt-4 divide-y divide-[#1F2737]">

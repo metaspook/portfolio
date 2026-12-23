@@ -13,6 +13,12 @@ import {
   parseCircuitJson,
 } from '../src/features/mcu_lab/domain/circuitSchema.ts';
 import { evaluateSketch } from '../src/features/mcu_lab/domain/sketchInterpreter.ts';
+import {
+  FOUNDATION_COURSES,
+  FOUNDATION_TOPICS,
+  emptyStudyState,
+  parseStudyStateJson,
+} from '../src/features/foundations/domain/foundationCurriculum.ts';
 
 describe('sectorCalcs', () => {
   it('computes wider trace on internal layer than external layer', () => {
@@ -130,3 +136,39 @@ describe('sketchInterpreter', () => {
     assert.equal(cool.buzzerOn, false);
   });
 });
+
+describe('foundationCurriculum', () => {
+  it('defines 4 Engineering Foundation courses with complete Read/Write/Study metadata', () => {
+    assert.equal(FOUNDATION_COURSES.length, 4);
+    assert.equal(FOUNDATION_TOPICS.length, 20);
+    const ids = new Set<string>();
+    for (const topic of FOUNDATION_TOPICS) {
+      assert.ok(!ids.has(topic.id), `duplicate id ${topic.id}`);
+      ids.add(topic.id);
+      assert.ok(topic.workedExample.length > 0 && topic.practicePrompt.length > 0);
+      assert.ok(topic.practiceSolution.length > 0 && topic.flashcardFront.length > 0);
+      assert.ok(topic.quiz.options.length === 4 && topic.quiz.answerIndex >= 0 && topic.quiz.answerIndex < 4);
+    }
+  });
+
+  it('validates and sanitizes Engineering Foundation study JSON payloads', () => {
+    const empty = emptyStudyState();
+    assert.deepEqual(empty.completed, []);
+    assert.equal(parseStudyStateJson(null), null);
+    assert.equal(parseStudyStateJson({}), null);
+
+    const parsed = parseStudyStateJson({
+      completed: ['m-pre-algebra', 42],
+      notes: { 'm-pre-algebra': 'Key note', bad: 123 },
+      scratchpads: { 'm-pre-algebra': 'step 1' },
+      quizScores: { 'm-pre-algebra': true, bad: 'yes' },
+    });
+    assert.deepEqual(parsed, {
+      completed: ['m-pre-algebra'],
+      notes: { 'm-pre-algebra': 'Key note' },
+      scratchpads: { 'm-pre-algebra': 'step 1' },
+      quizScores: { 'm-pre-algebra': true },
+    });
+  });
+});
+

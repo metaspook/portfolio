@@ -55,7 +55,7 @@ interface ToolDef {
 
 const SECTIONS: { id: PrimarySection; label: string; icon: typeof Network }[] = [
   { id: 'architectures', label: 'Architectures', icon: Network },
-  { id: 'foundation', label: 'Foundation', icon: BookOpen },
+  { id: 'foundation', label: 'Engineering Foundation', icon: BookOpen },
   { id: 'programming', label: 'Programming', icon: Code2 },
   { id: 'simulators', label: 'Simulators', icon: Box },
   { id: 'utilities', label: 'Utilities', icon: Wrench },

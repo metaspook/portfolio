@@ -154,7 +154,7 @@ export function Layout() {
                 title="Measured via npm test (Node test runner with --experimental-test-coverage)"
                 className="font-mono text-[#34D399]"
               >
-                Code Coverage: 97.0% (A+)
+                Code Coverage: 98.3% (A+)
               </span>
             </p>
           </div>

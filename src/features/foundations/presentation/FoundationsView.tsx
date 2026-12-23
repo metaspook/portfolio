@@ -1,226 +1,309 @@
-import { useState } from 'react';
-import { Atom, CheckCircle2, Circle, Compass, FlaskConical, Zap } from 'lucide-react';
 import {
+  Atom,
+  BookOpen,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Circle,
+  Compass,
+  FlaskConical,
+  GraduationCap,
+  PenLine,
+  Zap,
+} from 'lucide-react';
+import {
+  FOUNDATION_COURSES,
   FOUNDATION_TOPICS,
   LEVEL_LABELS,
   type DisciplineId,
-  type SkillLevel,
+  type StudyMode,
 } from '../domain/foundationCurriculum';
-import { MathFoundation } from './MathFoundation';
-import {
-  MathDiffEqSandbox,
-  MathGeometrySandbox,
-  MathMapSandbox,
-  MathMatrixSandbox,
-  MathProbabilitySandbox,
-} from './MathAdvancedSandboxes';
-import { PhysicsFoundation } from './PhysicsFoundation';
-import { ChemistryFoundation } from './ChemistryFoundation';
-import { ElectronicsFoundation } from './ElectronicsFoundation';
+import { useFoundationCourse } from '../application/useFoundationCourse';
+import { ReadPane, StudyPane, WritePane } from './LessonModes';
 import { JsonIoButtons } from '../../../shared/components/BeginnerTip';
-import { downloadJsonFile, readJsonFile } from '../../../shared/utils/jsonFile';
 
-const PROGRESS_KEY = 'robotics_foundation_progress_v1';
+const COURSE_ICONS: Record<DisciplineId, typeof Compass> = {
+  math: Compass,
+  physics: Atom,
+  chemistry: FlaskConical,
+  electronics: Zap,
+};
 
-const DISCIPLINES: { id: DisciplineId; label: string; subtitle: string; icon: typeof Compass }[] = [
-  { id: 'math', label: 'Math', subtitle: 'Pre-Algebra → Difference Eq.', icon: Compass },
-  { id: 'physics', label: 'Physics', subtitle: 'Motion → Aero & Optics', icon: Atom },
-  { id: 'chemistry', label: 'Chemistry', subtitle: 'Semiconductors → LiPo & PCB', icon: FlaskConical },
-  { id: 'electronics', label: 'Electronics', subtitle: 'Ohm’s Law → Protocols & PCB', icon: Zap },
+const MODES: { id: StudyMode; label: string; icon: typeof BookOpen }[] = [
+  { id: 'read', label: 'Read', icon: BookOpen },
+  { id: 'write', label: 'Write', icon: PenLine },
+  { id: 'study', label: 'Study', icon: GraduationCap },
 ];
 
-/** Complete Basic-to-Advanced Foundation hub spanning all robotics sciences and sectors. */
+/** Concise interactive Engineering Foundation courses with Read, Write, and Study modes. */
 export function FoundationsView() {
-  const [discipline, setDiscipline] = useState<DisciplineId>('math');
-  const [levelFilter, setLevelFilter] = useState<'all' | SkillLevel>('all');
-  const [completed, setCompleted] = useState<string[]>(() => {
-    try {
-      const raw = window.localStorage.getItem(PROGRESS_KEY);
-      return raw ? (JSON.parse(raw) as string[]) : [];
-    } catch {
-      return [];
-    }
-  });
-  const [notice, setNotice] = useState<string | null>(null);
-
-  const toggleDone = (id: string) => {
-    const next = completed.includes(id)
-      ? completed.filter((x) => x !== id)
-      : [...completed, id];
-    setCompleted(next);
-    try {
-      window.localStorage.setItem(PROGRESS_KEY, JSON.stringify(next));
-    } catch {
-      // Ignore storage quota
-    }
-  };
-
-  const handleExport = () => {
-    downloadJsonFile('robotics-foundation-progress.json', {
-      schemaVersion: 1,
-      type: 'robotics-foundation-progress',
-      completed,
-      updatedAt: new Date().toISOString(),
-    });
-    setNotice('Exported progress JSON.');
-  };
-
-  const handleImport = async (file: File) => {
-    const res = await readJsonFile<{ completed?: string[] }>(file);
-    if (res.error || !res.data || !Array.isArray(res.data.completed)) {
-      setNotice(res.error ?? 'Invalid progress JSON.');
-      return;
-    }
-    const clean = res.data.completed.filter((id): id is string => typeof id === 'string');
-    setCompleted(clean);
-    try {
-      window.localStorage.setItem(PROGRESS_KEY, JSON.stringify(clean));
-    } catch {
-      // Ignore storage quota
-    }
-    setNotice(`Imported ${clean.length} completed lessons.`);
-  };
-
-  const visibleTopics = FOUNDATION_TOPICS.filter(
-    (t) => t.discipline === discipline && (levelFilter === 'all' || t.level === levelFilter)
-  );
+  const course = useFoundationCourse();
+  const activeCourse =
+    FOUNDATION_COURSES.find((c) => c.id === course.discipline) ?? FOUNDATION_COURSES[0];
+  const lesson = course.activeLesson;
+  const isDone = lesson ? course.state.completed.includes(lesson.id) : false;
+  const progressPct =
+    course.courseTopics.length > 0
+      ? Math.round((course.courseDoneCount / course.courseTopics.length) * 100)
+      : 0;
 
   return (
     <div className="space-y-6">
+      {/* Header */}
       <div className="pb-5 border-b border-[#1F2737] flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-mono text-[#60A5FA] mb-1">
-            Basic → Intermediate → Advanced <span aria-hidden="true">·</span> {completed.length}/{FOUNDATION_TOPICS.length} done
+          <p className="text-xs font-mono text-[#60A5FA] mb-1 tabular-nums">
+            4 Concise Courses <span aria-hidden="true">·</span> {course.state.completed.length}/{FOUNDATION_TOPICS.length} lessons done <span aria-hidden="true">·</span> {course.quizPassedCount} quizzes passed
           </p>
           <h2 className="font-display text-2xl font-semibold text-[#F8FAFC]">
-            Robotics Foundation
+            Engineering Foundation
           </h2>
-          <p className="text-sm text-[#94A3B8] mt-1 max-w-[68ch]">
-            Step-by-step interactive science lessons covering PCB design, 3D printing/CNC/laser cutting,
-            UAVs, OpenCV, automation, object detection, robotic arm control, and AI engineering.
+          <p className="text-sm text-[#94A3B8] mt-1 max-w-[66ch]">
+            Concise, self-paced courses built for reading core concepts, writing notes and practice solutions, and studying with flashcards and quick checks.
           </p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          <JsonIoButtons onExport={handleExport} onImportFile={(f) => void handleImport(f)} />
+          <JsonIoButtons
+            exportLabel="Export Study JSON"
+            importLabel="Import JSON"
+            onExport={course.exportStudyJson}
+            onImportFile={(f) => void course.importStudyJson(f)}
+          />
         </div>
       </div>
 
-      {notice && <p className="text-xs font-mono text-[#34D399]">{notice}</p>}
+      {course.notice && <p className="text-xs font-mono text-[#34D399]">{course.notice}</p>}
 
-      {/* Discipline Switcher */}
+      {/* 4 Course Selector Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        {DISCIPLINES.map((t) => {
-          const Icon = t.icon;
-          const active = t.id === discipline;
+        {FOUNDATION_COURSES.map((item) => {
+          const Icon = COURSE_ICONS[item.id];
+          const active = item.id === course.discipline;
+          const total = FOUNDATION_TOPICS.filter((t) => t.discipline === item.id).length;
+          const done = FOUNDATION_TOPICS.filter(
+            (t) => t.discipline === item.id && course.state.completed.includes(t.id)
+          ).length;
           return (
             <button
-              key={t.id}
+              key={item.id}
               type="button"
-              onClick={() => setDiscipline(t.id)}
-              className={`text-left px-4 py-3 rounded-lg border transition-colors cursor-pointer flex items-start gap-3 ${
+              onClick={() => course.setDiscipline(item.id)}
+              className={`text-left px-4 py-3 rounded-lg border transition-colors cursor-pointer flex flex-col gap-2 ${
                 active
                   ? 'bg-[#161E2E] border-[#3B82F6] text-[#F8FAFC]'
                   : 'bg-[#0D1119] border-[#1F2737] text-[#CBD5E1] hover:border-[#2E3A52]'
               }`}
             >
-              <Icon
-                className={`w-4 h-4 mt-0.5 shrink-0 ${active ? 'text-[#60A5FA]' : 'text-[#64748B]'}`}
-                aria-hidden="true"
-              />
-              <div className="min-w-0">
-                <p className="text-sm font-semibold leading-tight">{t.label}</p>
-                <p className="text-[11px] text-[#94A3B8] mt-0.5 truncate">{t.subtitle}</p>
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 text-[11px] font-mono text-[#60A5FA]">
+                  <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>{item.code}</span>
+                </span>
+                <span className="text-[11px] font-mono text-[#94A3B8] tabular-nums">
+                  {done}/{total}
+                </span>
+              </div>
+              <div>
+                <p className="text-sm font-semibold leading-tight">{item.shortTitle}</p>
+                <p className="text-[11px] text-[#94A3B8] mt-0.5 truncate">{item.subtitle}</p>
               </div>
             </button>
           );
         })}
       </div>
 
-      {/* Level Filter */}
-      <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#0D1119] border border-[#1F2737] rounded-lg w-fit">
-        {(['all', 'basic', 'intermediate', 'advanced'] as const).map((lvl) => (
-          <button
-            key={lvl}
-            type="button"
-            onClick={() => setLevelFilter(lvl)}
-            className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-              levelFilter === lvl
-                ? 'bg-[#2563EB] text-[#F8FAFC]'
-                : 'text-[#94A3B8] hover:text-[#F8FAFC]'
-            }`}
-          >
-            {lvl === 'all' ? 'All Levels' : LEVEL_LABELS[lvl]}
-          </button>
-        ))}
-      </div>
+      {/* Master-Detail Interactive Course Reader */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        {/* Left Syllabus Rail */}
+        <aside className="lg:col-span-4 bg-[#0D1119] border border-[#1F2737] rounded-xl p-4 space-y-4">
+          <div className="space-y-2">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-semibold text-[#F8FAFC]">{activeCourse.title}</span>
+              <span className="font-mono text-[#34D399] tabular-nums">{progressPct}%</span>
+            </div>
+            <div className="h-1.5 bg-[#161E2E] rounded-full overflow-hidden">
+              <div
+                className="h-full bg-[#3B82F6] transition-transform origin-left"
+                style={{ transform: `scaleX(${progressPct / 100})` }}
+              />
+            </div>
+          </div>
 
-      {/* Interactive Structured Curriculum List */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {visibleTopics.map((item) => {
-          const isDone = completed.includes(item.id);
-          return (
-            <article
-              key={item.id}
-              className="bg-[#0D1119] border border-[#1F2737] rounded-xl p-5 flex flex-col gap-2.5"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="text-[11px] font-mono text-[#60A5FA]">
-                    {LEVEL_LABELS[item.level]} <span aria-hidden="true">·</span> {item.sectors.join(' · ')}
-                  </p>
-                  <h3 className="text-sm font-semibold text-[#F8FAFC] mt-1">{item.title}</h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => toggleDone(item.id)}
-                  aria-label={`Mark ${item.title} ${isDone ? 'incomplete' : 'complete'}`}
-                  className="text-[#94A3B8] hover:text-[#34D399] shrink-0 cursor-pointer"
-                >
-                  {isDone ? (
-                    <CheckCircle2 className="w-5 h-5 text-[#10B981]" />
-                  ) : (
-                    <Circle className="w-5 h-5" />
-                  )}
-                </button>
+          {/* Level Filter */}
+          <div className="flex flex-wrap gap-1 p-1 bg-[#090C12] border border-[#1F2737] rounded-lg">
+            {(['all', 'basic', 'intermediate', 'advanced'] as const).map((lvl) => (
+              <button
+                key={lvl}
+                type="button"
+                onClick={() => course.setLevelFilter(lvl)}
+                className={`px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors cursor-pointer ${
+                  course.levelFilter === lvl
+                    ? 'bg-[#2563EB] text-[#F8FAFC]'
+                    : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                }`}
+              >
+                {lvl === 'all' ? 'All' : LEVEL_LABELS[lvl]}
+              </button>
+            ))}
+          </div>
+
+          {/* Lesson List */}
+          <ol className="space-y-1.5">
+            {course.visibleTopics.map((item, idx) => {
+              const selected = item.id === lesson?.id;
+              const completed = course.state.completed.includes(item.id);
+              const hasNote = Boolean(course.state.notes[item.id]?.trim());
+              const quizPassed = course.state.quizScores[item.id] === true;
+              return (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    onClick={() => course.setActiveLessonId(item.id)}
+                    className={`w-full text-left px-3 py-2.5 rounded-lg border transition-colors cursor-pointer flex items-start gap-2.5 ${
+                      selected
+                        ? 'bg-[#161E2E] border-[#3B82F6] text-[#F8FAFC]'
+                        : 'bg-[#090C12] border-[#1F2737] text-[#CBD5E1] hover:border-[#2E3A52]'
+                    }`}
+                  >
+                    <span className="mt-0.5 shrink-0">
+                      {completed ? (
+                        <CheckCircle2 className="w-4 h-4 text-[#10B981]" aria-hidden="true" />
+                      ) : (
+                        <Circle className="w-4 h-4 text-[#475569]" aria-hidden="true" />
+                      )}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs font-medium leading-snug line-clamp-2">
+                        <span className="font-mono text-[#64748B] mr-1.5 tabular-nums">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        {item.title}
+                      </p>
+                      <p className="text-[10px] font-mono text-[#94A3B8] mt-1 tabular-nums">
+                        {LEVEL_LABELS[item.level]} · {item.readMinutes} min
+                        {hasNote ? ' · Note' : ''}
+                        {quizPassed ? ' · Passed' : ''}
+                      </p>
+                    </div>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </aside>
+
+        {/* Right Focused Lesson Stage */}
+        {lesson && (
+          <div className="lg:col-span-8 bg-[#0D1119] border border-[#1F2737] rounded-xl p-5 sm:p-6 space-y-5">
+            {/* Lesson Header */}
+            <div className="pb-4 border-b border-[#1F2737] flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div className="space-y-1 min-w-0">
+                <p className="text-[11px] font-mono text-[#60A5FA] tabular-nums">
+                  {activeCourse.code} · {LEVEL_LABELS[lesson.level]} · {lesson.readMinutes} min · {lesson.sectors.join(' · ')}
+                </p>
+                <h3 className="font-display text-xl font-semibold text-[#F8FAFC] leading-snug">
+                  {lesson.title}
+                </h3>
               </div>
-              <p className="font-mono text-xs text-[#FBBF24] bg-[#090C12] border border-[#1F2737] rounded px-3 py-1.5 overflow-x-auto">
-                {item.formula}
-              </p>
-              <p className="text-xs text-[#CBD5E1] leading-relaxed">{item.summary}</p>
-              <p className="text-[11px] text-[#94A3B8]">
-                <span className="text-[#60A5FA] font-medium">Everyday analogy:</span> {item.analogy}
-              </p>
-            </article>
-          );
-        })}
-      </div>
 
-      {/* Discipline-Specific Live Interactive Sandboxes */}
-      {discipline === 'math' && (
-        <div className="space-y-5">
-          {(levelFilter === 'all' || levelFilter === 'basic') && (
-            <>
-              <MathMapSandbox />
-              <MathGeometrySandbox />
-            </>
-          )}
-          {(levelFilter === 'all' || levelFilter === 'intermediate') && (
-            <>
-              <MathFoundation />
-              <MathMatrixSandbox />
-            </>
-          )}
-          {(levelFilter === 'all' || levelFilter === 'advanced') && (
-            <>
-              <MathDiffEqSandbox />
-              <MathProbabilitySandbox />
-            </>
-          )}
-        </div>
-      )}
-      {discipline === 'physics' && <PhysicsFoundation />}
-      {discipline === 'chemistry' && <ChemistryFoundation />}
-      {discipline === 'electronics' && <ElectronicsFoundation />}
+              <button
+                type="button"
+                onClick={() => course.toggleDone(lesson.id)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                  isDone
+                    ? 'bg-[#0F261D] border-[#10B981] text-[#6EE7B7]'
+                    : 'bg-[#090C12] border-[#242E42] text-[#CBD5E1] hover:border-[#10B981]'
+                }`}
+              >
+                {isDone ? (
+                  <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                ) : (
+                  <Circle className="w-3.5 h-3.5" aria-hidden="true" />
+                )}
+                <span>{isDone ? 'Completed' : 'Mark Complete'}</span>
+              </button>
+            </div>
+
+            {/* Read / Write / Study Mode Switcher */}
+            <div
+              role="tablist"
+              aria-label="Lesson mode"
+              className="inline-flex p-1 bg-[#090C12] border border-[#1F2737] rounded-lg gap-1"
+            >
+              {MODES.map((m) => {
+                const Icon = m.icon;
+                const active = course.mode === m.id;
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => course.setMode(m.id)}
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-[#2563EB] text-[#F8FAFC]'
+                        : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{m.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Active Mode Content */}
+            {course.mode === 'read' && <ReadPane lesson={lesson} />}
+            {course.mode === 'write' && (
+              <WritePane
+                lesson={lesson}
+                note={course.state.notes[lesson.id] ?? ''}
+                scratchpad={course.state.scratchpads[lesson.id] ?? ''}
+                onNoteChange={(val) => course.updateNote(lesson.id, val)}
+                onScratchpadChange={(val) => course.updateScratchpad(lesson.id, val)}
+              />
+            )}
+            {course.mode === 'study' && (
+              <StudyPane
+                lesson={lesson}
+                quizResult={course.state.quizScores[lesson.id]}
+                onQuizAnswer={(ok) => course.recordQuizResult(lesson.id, ok)}
+                onNextLesson={
+                  course.activeIndex < course.visibleTopics.length - 1
+                    ? course.goNext
+                    : undefined
+                }
+              />
+            )}
+
+            {/* Footer Prev / Next Navigation */}
+            <div className="pt-4 border-t border-[#1F2737] flex items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={course.goPrev}
+                disabled={course.activeIndex <= 0}
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-[#1F2737] text-[#CBD5E1] hover:border-[#3B82F6] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              >
+                <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Previous</span>
+              </button>
+              <span className="text-[11px] font-mono text-[#64748B] tabular-nums">
+                Lesson {course.activeIndex + 1} of {course.visibleTopics.length}
+              </span>
+              <button
+                type="button"
+                onClick={course.goNext}
+                disabled={course.activeIndex >= course.visibleTopics.length - 1}
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-[#1F2737] text-[#CBD5E1] hover:border-[#3B82F6] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              >
+                <span>Next</span>
+                <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
